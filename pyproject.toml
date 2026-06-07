@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stockanalyzer"
+version = "0.1.0"
+description = "Technical analysis of stocks/crypto — RSI, MACD, Bollinger Bands, charting and strategy backtesting."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "090TYPE" }]
+dependencies = [
+    "pandas>=2.0",
+    "numpy>=1.24",
+    "yfinance>=0.2.40",
+    "mplfinance>=0.12.10b0",
+    "matplotlib>=3.7",
+    "pyarrow>=14.0",
+    "requests>=2.31",
+    "python-telegram-bot>=21.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "ruff>=0.4"]
+
+[project.scripts]
+stockanalyzer = "stockanalyzer.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["stockanalyzer*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
