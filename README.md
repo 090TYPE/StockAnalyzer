@@ -9,6 +9,13 @@ performance metrics.
 
 > Status: 🚧 v0.2 — core pipeline + **any-coin crypto data** + **Telegram bot**.
 
+## Screenshots
+
+| Annotated candlestick chart | Strategy backtest vs buy & hold |
+|:---:|:---:|
+| ![Candlestick chart with Bollinger, RSI and MACD](screenshots/chart-btc.png) | ![Backtest equity curve with drawdown](screenshots/backtest-equity.png) |
+| `stockanalyzer chart btc --crypto --interval 4h` | `stockanalyzer backtest AAPL --strategy macd_cross` |
+
 ## Pipeline
 
 ```
