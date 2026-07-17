@@ -41,35 +41,45 @@ def analyze(df: pd.DataFrame, name: str) -> Report:
 
     # Trend
     if close > last["sma_20"]:
-        score += 1; reasons.append("Price above SMA20 - uptrend")
+        score += 1
+        reasons.append("Price above SMA20 - uptrend")
     else:
-        score -= 1; reasons.append("Price below SMA20 - downtrend")
+        score -= 1
+        reasons.append("Price below SMA20 - downtrend")
     if last["ema_12"] > last["ema_26"]:
-        score += 1; reasons.append("EMA12 > EMA26 - bullish trend")
+        score += 1
+        reasons.append("EMA12 > EMA26 - bullish trend")
     else:
-        score -= 1; reasons.append("EMA12 < EMA26 - bearish trend")
+        score -= 1
+        reasons.append("EMA12 < EMA26 - bearish trend")
 
     # Momentum (RSI)
     rsi = float(last["rsi_14"])
     if rsi < 30:
-        score += 1; reasons.append(f"RSI {rsi:.0f} - oversold, bounce potential")
+        score += 1
+        reasons.append(f"RSI {rsi:.0f} - oversold, bounce potential")
     elif rsi > 70:
-        score -= 1; reasons.append(f"RSI {rsi:.0f} - overbought, pullback risk")
+        score -= 1
+        reasons.append(f"RSI {rsi:.0f} - overbought, pullback risk")
     else:
         reasons.append(f"RSI {rsi:.0f} - neutral")
 
     # MACD
     if last["macd"] > last["macd_signal"]:
-        score += 1; reasons.append("MACD above signal - bullish momentum")
+        score += 1
+        reasons.append("MACD above signal - bullish momentum")
     else:
-        score -= 1; reasons.append("MACD below signal - bearish momentum")
+        score -= 1
+        reasons.append("MACD below signal - bearish momentum")
 
     # Bollinger position
     pctb = float(last["bb_pctb"])
     if pctb > 1:
-        score -= 0.5; reasons.append("Above upper Bollinger band - stretched")
+        score -= 0.5
+        reasons.append("Above upper Bollinger band - stretched")
     elif pctb < 0:
-        score += 0.5; reasons.append("Below lower Bollinger band - stretched")
+        score += 0.5
+        reasons.append("Below lower Bollinger band - stretched")
 
     verdict = "BULLISH" if score >= 2 else "BEARISH" if score <= -2 else "NEUTRAL"
 
