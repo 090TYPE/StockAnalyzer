@@ -1,5 +1,8 @@
 # StockAnalyzer
 
+[![CI](https://github.com/090TYPE/StockAnalyzer/actions/workflows/ci.yml/badge.svg)](https://github.com/090TYPE/StockAnalyzer/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 Technical analysis of stocks & crypto — indicators (RSI, MACD, Bollinger Bands),
 annotated candlestick charts, and rule-based **strategy backtesting** with honest
 performance metrics.
