@@ -12,7 +12,7 @@ from __future__ import annotations
 import argparse
 import sys
 
-from . import backtest, charts, data, indicators, report, sources
+from . import backtest, charts, data, report, sources
 from . import metrics as m
 from . import strategy as strat
 
